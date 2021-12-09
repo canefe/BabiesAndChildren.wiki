@@ -5,10 +5,13 @@ More customization for Alien Race children will be added over time.
 
 ## AlienChildDef
 Adding customization/tweaking for an alien race is done over `AlienChildDefs`. Current possible tweaking:
-* `babyGraphic` Custom baby texture path.
-* `toddlerGraphic` Custom toddler texture path (multi graphic)
-* `disabled` Disables the race for the mod.
-* `disableBackstories` Disables changing backstories by this mod. **Note: Backstories what keeps toddlers from doing work. If disabled, they will be able to work.**
+* `babyGraphic` Custom baby graphic texture path.
+* `toddlerGraphic` Custom toddler graphic texture path (multi graphic)
+* `childHeadGraphic` Custom child head graphic texture path (multi graphic).
+* `childHeadOffset` Head offset to make head go up or down on the body if its not how you want. Numbers 0.1-1 (0.5 etc.) will make head go down. 1-* will make head go up on the body.
+* `childBodyGraphic` Custom child body graphic texture path (multi graphic).
+* `scaleChild` Scale child or not.
+* `scaleTeen` Scale teenager or not.
 * `cryingSound` Custom baby crying sound def.
 
 ## Custom Baby/Toddler graphics
@@ -34,6 +37,27 @@ Add the textures you made to the textures folder and make an `AlienChildDef`
 </Defs>
 ```
 
+## Custom child graphics
+You can have custom graphics for your child age stage alien. You can have a custom head texture or a body texture, both is also possible.
+You can use `childHeadOffset` to prevent head graphic being in the middle of the body etc.
+Also added `scaleChild` and `scaleTeen` if you prefer them not to scale (otherwise a custom toddler texture might look bigger than a custom child texture because of the age-size scaling of a child).
+
+```xml
+<!-- Kobold.xml example AlienChildDef -->
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<BabiesAndChildren.AlienChildDef>
+		<defName>Alien_Kobold</defName> <!-- defName of the alien race -->
+		<babyGraphic>Hatchling/Naked_Kobold_Newborn_South</babyGraphic> <!-- Texture path to baby texture -->
+		<toddlerGraphic>Hatchling/Naked_Kobold_Toddler</toddlerGraphic> <!-- Texture path to toddler texture -->
+		<childHeadGraphic>Hatchling/For Later/Male_Child</childHeadGraphic> <!-- Texture path to child head texture -->
+		<childHeadOffset>2.5</childHeadOffset> <!-- Head offset default: 1 -->
+		<childBodyGraphic>Hatchling/For Later/Naked_Boy</childBodyGraphic> <!-- Texture path to child body texture -->
+		<scaleChild>false</scaleChild> <!-- Scale child age stage default: true -->
+	</BabiesAndChildren.AlienChildDef>
+</Defs>
+```
+
 ## Custom crying sound
 You can also have a custom crying sound for your alien races. Sound files might need to have .ogg extension, but I am not sure about that. Example below has only one crying sound clip but you can have more. Humans have 3 different crying sound. [Human Sound Def](https://github.com/canefe/BabiesAndChildren/blob/main/Defs/SoundDefs/Pawn_Baby.xml)
 ```xml
@@ -42,25 +66,21 @@ You can also have a custom crying sound for your alien races. Sound files might 
 <Defs>
 	<BabiesAndChildren.AlienChildDef>
 		<defName>Hiver_Soldier</defName>
-		<disableBackstories>true</disableBackstories>
 		<cryingSound>RimHivers_BabyCry</cryingSound>
 	</BabiesAndChildren.AlienChildDef>
 
 	<BabiesAndChildren.AlienChildDef>
 		<defName>Hiver_Queen</defName>
-		<disableBackstories>true</disableBackstories>
 		<cryingSound>RimHivers_BabyCry</cryingSound>
 	</BabiesAndChildren.AlienChildDef>
 
 	<BabiesAndChildren.AlienChildDef>
 		<defName>Hiver_Worker</defName>
-		<disableBackstories>true</disableBackstories>
 		<cryingSound>RimHivers_BabyCry</cryingSound>
 	</BabiesAndChildren.AlienChildDef>
 
 	<BabiesAndChildren.AlienChildDef>
 		<defName>Hiver_Prince</defName>
-		<disableBackstories>true</disableBackstories>
 		<cryingSound>RimHivers_BabyCry</cryingSound>
 	</BabiesAndChildren.AlienChildDef>
 
